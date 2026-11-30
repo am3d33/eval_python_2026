@@ -1,0 +1,31 @@
+repise cachier des charge 
+
+Détail des Fonctions attendues
+Première IHM : La partie Client
+
+La Saisie des Coordonnées du client : RAISON SOCIALE, ADRESSE, CODE POSTAL, TELEPHONE,
+SIRET, REPRESENTANT ( NOM, PRENOM ).
+Toutes les données seront insérées en majuscules dans le csv.
+Le numéro de téléphone ne doit pas contenir d’espaces.
+Une possibilité de recherche de clients sera mis à disposition.
+Un bouton qui permettra de nettoyer les champs de saisie.
+L’appui sur le bouton « Enregistrer » écrira les données dans le fichier « Clients.csv ».
+Deuxième IHM : La partie Devis
+Les champs nécessaires au calcul du devis : Matière, Lame, Avance, Forme …
+Il utilisera une fonction de calcul de prix.
+Un bouton qui permettra de nettoyer les champs de saisie.
+L’appui sur le bouton « Enregistrer » écrira le devis dans le fichier « Devis.csv » .
+Le Reporting
+Une application tierce en code python permettra le reporting sur les fichiers csv.
+Elle permettra :
+1) D’afficher un histogramme décrivant le nombre de devis par intervalle de montant total :
+1.
+2.
+3.
+4.
+Entre 0 et 1000€ inclus
+Entre 1000 et 5000€ inclus
+Entre 5000 et 10000€ inclus
+Strictement Supérieur à 10000€
+1) D’afficher le nombre de clients par département, sous le visuel de votre choix.
+Attention : Le département sera affiché sous la forme de nombre : 42, 69 etc…Le modèle de données
