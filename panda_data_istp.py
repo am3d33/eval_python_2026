@@ -18,8 +18,7 @@ def ajouter_ligne_excel(nom_fichiee , liste):
     df_excel = pd.read_excel(nom_fichiee, dtype=object)
     #tout est bien en plmace ????
     if len(liste) != df_excel.shape[1]:
-        print('err taile list :', len(liste), 'mobre de collonne :',
-              df_excel.shape[1])
+        print('err taile list :', len(liste), 'mobre de collonne :',df_excel.shape[1])
         return False
 
     numero_ligne = df_excel.shape[0]
@@ -62,6 +61,49 @@ def lire_ligne_excel(nom_fichier, numero_ligne):
         liste.append(df_excel.iloc[numero_ligne, index])
     return liste
 
+
+def valeur_existe_excel(nom_fichier, nom_colonne, valeur):
+    df_excel = pd.read_excel(nom_fichier, dtype=str)
+    #colonne verif
+    if nom_colonne not in df_excel.columns:
+        print('err colonne :', nom_colonne, "pas la ")
+        return False
+    #on regarde chaque ligne une par une
+    for numero_ligne in range(df_excel.shape[0]):
+        if df_excel.loc[numero_ligne, nom_colonne] == str(valeur):
+            return True
+    return False
+
+
+#pour nom ET prenom   si il sont parreille ce suspect 
+def deux_valeurs_existe_excel(nom_fichier, colonne1, valeur1, colonne2, valeur2):
+    df_excel = pd.read_excel(nom_fichier, dtype=str)
+    #colonne verif
+    if colonne1 not in df_excel.columns or colonne2 not in df_excel.columns:
+        print('err colonne :', colonne1, 'ou', colonne2, "pas la ")
+        return False
+    #on regarde chaque ligne une par une
+    for numero_ligne in range(df_excel.shape[0]):
+        if df_excel.loc[numero_ligne, colonne1] == str(valeur1) and df_excel.loc[numero_ligne, colonne2] == str(valeur2):
+            return True
+    return False
+
+
+#donne le numero de la ligne ou la colonne a cette valeur
+
+def chercher_ligne_excel(nom_fichier, nom_colonne, valeur):
+    df_excel = pd.read_excel(nom_fichier, dtype=str)
+    #colonne verif
+    if nom_colonne not in df_excel.columns:
+        print('err colonne :', nom_colonne, "pas la ")
+        return False
+    #on regarde chaque ligne une par une
+    for numero_ligne in range(df_excel.shape[0]):
+        if df_excel.loc[numero_ligne, nom_colonne] == str(valeur):
+            return numero_ligne
+    return False
+
+
 def test_comp_exel(nomfichiee_teste="teste"):
 
     initialiser_excel(nomfichiee_teste + ".xlsx", ["microcontroleur","prix","os","provenance"])
@@ -80,5 +122,7 @@ def test_comp_exel(nomfichiee_teste="teste"):
     ligne = lire_ligne_excel(nomfichiee_teste + ".xlsx", 0)
     print('Ligne lue :', ligne)
     input("teste  lire ligne apuiiller sur entrée et fin des teste")
-        
-test_comp_exel( )
+
+#pour le test  lance just fichier 
+if __name__ == "__main__":
+    test_comp_exel()
