@@ -8,7 +8,7 @@ from panda_data_istp import *
 # fonc boutttt
 def calculer():
     
-   return   
+   return 1
  
  
 def enregistrer_devis():
